@@ -1,0 +1,301 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Page</title>
+  <style>
+    body, ul { margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; }
+
+    nav {
+      background-color: #FF9933; 
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 1rem;
+    }
+    .logo { color: white; font-size: 1.5rem; font-weight: bold; text-decoration: none; }
+    .nav-links { list-style: none; display: flex; gap: 1rem; }
+    .nav-links li a {
+      text-decoration: none; color: white; font-weight: bold;
+      padding: 0.5rem 0.8rem; border-radius: 5px;
+    }
+    .nav-links li a:hover { background-color: #000; }
+    .menu-toggle { display: none; font-size: 1.8rem; color: white; cursor: pointer; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; background-color: #FF9933; position: absolute; top: 60px; right: 10px; width: 200px; border-radius: 8px; padding: 1rem; }
+      .nav-links.active { display: flex; }
+      .menu-toggle { display: block; }
+    }
+
+    .hero { background-color: #faf3e0; padding: 2rem; text-align: center; }
+    .hero-top img { width: 90%; max-width: 800px; border-radius: 12px; margin-bottom: 2rem; }
+
+    .hero-middle { display: flex; align-items: center; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+    .hero-middle .side-img { width: 220px; height: 180px; object-fit: cover; border-radius: 10px; }
+    .hero-text { max-width: 500px; text-align: center; }
+    .hero-text h1 { font-size: 2rem; color: #C8102E; margin-bottom: 0.5rem; }
+
+    .hero-buttons { display: grid; grid-template-columns: repeat(2, auto); gap: 1rem; justify-content: center; margin-top: 1rem; }
+    .btn { text-decoration: none; padding: 0.8rem 1.2rem; font-weight: bold; border-radius: 20px; display: inline-block; text-align: center; }
+    .btn-orange { background: #FF9933; color: white; }
+    .btn-green { background: #138808; color: white; }
+    .btn-yellow { background: #FFD700; color: black; }
+    .btn-blue { background: #0077b6; color: white; }
+
+    .heritage-section { background: #fffaf0; padding: 2.5rem 1.5rem; }
+    .heritage-wrap { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 3rem; }
+    .heritage-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
+    .heritage-img { width: 320px; height: 220px; object-fit: cover; border-radius: 12px; }
+
+    
+    .wireframe {
+      background: #f9f9f9;
+      padding: 2rem;
+      margin-top: 2rem;
+      border-top: 3px solid #ccc;
+    }
+    .wireframe h2 { 
+      color: #C8102E; 
+      text-align: center;
+      margin-bottom: 1.5rem; 
+    }
+
+    .arrow-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin: 0 auto 2.5rem auto;
+      max-width: 900px;
+    }
+    .arrow {
+      position: relative;
+      padding: 12px 24px;
+      background: orange;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      min-width: 280px;
+      text-align: center;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .arrow::after {
+      content: "";
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      margin-top: -12px;
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      border-left: 20px solid currentColor;
+    }
+
+    
+    .arrow.green { background: #138808; }
+    .arrow.green::after { border-left-color: #138808; }
+    .arrow.blue { background: #0077b6; }
+    .arrow.blue::after { border-left-color: #0077b6; }
+    .arrow.yellow { background: #FFD700; color: black; }
+    .arrow.yellow::after { border-left-color: #FFD700; }
+
+    
+    .arrow-container a:nth-child(odd) {
+      align-self: flex-start;
+    }
+    .arrow-container a:nth-child(even) {
+      align-self: flex-end;
+    }
+
+    
+    .student-story-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2rem;
+      gap: 1rem;
+    }
+    .story-arrow {
+      background: #C8102E;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 1.2rem;
+    }
+    .student-story {
+      background: white;
+      border: 2px solid #444;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      max-width: 600px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .student-img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .story-text { text-align: left; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="logo">My India</a>
+    <ul class="nav-links">
+      <li><a href="Home Page.html">Home</a></li>
+      <li><a href="monuments Page.html">Famous Monuments</a></li>
+      <li><a href="Festivals&Traditions Page.html">Festivals & Traditions</a></li>
+      <li><a href="TraditionalClothing Page.html">Traditional Clothing</a></li>
+      <li><a href="Cuisine Page.html">Local Cuisine</a></li>
+      <li><a href="Games Page.html">Games</a></li>
+      <li><a href="FunFacts Page.html">Fun Facts!</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <span class="menu-toggle">&#9776;</span>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-top">
+      <img src="indian illustration.png" alt="Indian Heritage">
+    </div>
+    <div class="hero-middle">
+      <img src="left side hero image - Copy.png" alt="India" class="side-img">
+      <div class="hero-text">
+        <h1>LET'S LEARN ABOUT INDIAN CULTURAL HERITAGE!</h1>
+        <p>You can start with:</p>
+      </div>
+      <img src="right side hero image.png" alt="India" class="side-img">
+    </div>
+    <div class="hero-buttons">
+      <a href="TraditionalClothing Page.html" class="btn btn-orange">Traditional Clothing</a>
+      <a href="Games Page.html" class="btn btn-green">Play Fun Educational Games</a>
+      <a href="FunFacts Page.html" class="btn btn-yellow">Learn Fun Facts</a>
+      <a href="monuments Page.html" class="btn btn-blue">Famous Monuments of India</a>
+    </div>
+  </section>
+
+  
+  <section class="heritage-section">
+    <div class="heritage-wrap">
+
+      <div class="heritage-row">
+        <div class="heritage-text-block">
+          <h2>What is Indian Cultural Heritage?</h2>
+          <p>
+            India’s cultural heritage is one of the richest and most diverse in the world, shaped by thousands of years of history, traditions, and artistic expression. From grand monuments like the Taj Mahal and ancient temples of Khajuraho, to colorful festivals such as Diwali, Holi, and Eid, India reflects a unique blend of religions, languages, and customs. Its heritage is also expressed through classical dance forms like Bharatanatyam and Kathak, intricate handicrafts, traditional music, and vibrant attire. Each region tells a story through its own art, architecture, and culinary traditions, making India a living mosaic of culture where ancient practices coexist harmoniously with modern life, inspiring both visitors and generations of Indians alike.
+          </p>
+        </div>
+        <div class="heritage-img-wrap">
+          <img src="indian image for home.png" alt="Indian Culture" class="heritage-img">
+        </div>
+      </div>
+
+      <div class="heritage-row">
+        <div class="heritage-img-wrap">
+          <img src="UNESCO-world-heritage-sites-india.jpg" alt="Indian Heritage" class="heritage-img">
+        </div>
+        <div class="heritage-text-block">
+          <p>
+            Beyond art and architecture, Indian heritage is woven into everyday life through clothing, cuisines, rituals, and values that emphasize unity in diversity. Each region contributes something special,vibrant textiles from Gujarat, intricate temple carvings in Odisha, or the spicy flavors of South Indian food,creating a living cultural mosaic that continues to evolve. Festivals bring this heritage to life, from the kaleidoscopic hues of Holi in the north to the rhythmic dance and music of Onam in the south. Language, too, plays a role, with hundreds of tongues and dialects carrying centuries of stories, folklore, and wisdom. Traditional practices like yoga, Ayurveda, and artisanal crafts not only preserve ancient knowledge but also influence modern lifestyles globally. Together, these elements form a rich tapestry where history, spirituality, and daily life intertwine, reflecting a society that honors its past while embracing the present.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  
+  <section class="wireframe">
+    <h2>On this website you can...</h2>
+    <div class="arrow-container">
+      <a href="monuments Page.html" class="arrow orange">Explore Famous Monuments of India</a>
+      <a href="Games Page.html" class="arrow blue">Play Fun Educational Games</a>
+      <a href="TraditionalClothing Page.html" class="arrow green">Learn about Traditional Clothes</a>
+      <a href="LocalCusine Page.html" class="arrow green">See Diverse Cuisines</a>
+      <a href="Festivals&Traditions Page.html" class="arrow blue">Learn about Festivals & Traditions</a>
+      <a href="FunFacts Page.html" class="arrow yellow">Learn Fun Facts</a>
+     
+    </div>
+
+    <h2>Students Travel's in India:</h2>
+    <div class="student-story-wrapper">
+      <button class="story-arrow" onclick="prevStory()">⬅</button>
+      <div class="student-story">
+        <img class="student-img" src="" alt="Student Image">
+        <div class="story-text"></div>
+      </div>
+      <button class="story-arrow" onclick="nextStory()">➡</button>
+    </div>
+  </section>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+
+   
+    const stories = [
+      { 
+        state: "Amritsar", 
+        text: "My parents and I went to Amritsar and spent two weeks exploring the city. We visited the Golden Temple, which was stunning with its shining gold walls and peaceful atmosphere. We also tried delicious local delicacies that were rich and flavorful. During our stay, we experienced cold mornings, hot afternoons, and sudden changes in weather. It was an exciting and fun experience that helped us learn a lot about Punjabi culture.", 
+        student: "Saanvi Handa MYP3",
+        img: "Amristar.png"
+      },
+      { 
+        state: "Jaipur", 
+        text: "When I was 10, I visited Jaipur during a very cold winter. I was amazed by the bright, colorful clothes people wore and the lively markets full of fabrics, jewelry, and handicrafts. The food was unforgettable, spicy, sweet, and savory all at once. Everywhere I looked, ancient temples and majestic forts reflected the city’s rich culture, history, and spirituality.", 
+        student: "Agrata Rumde MYP3",
+        img: "jaipur.png"
+      },
+      { 
+        state: "Goa", 
+        text: "Recently, I went on a trip to Goa, and it was unforgettable. I loved walking on the soft sand, watching the waves, and seeing birds fly along the shore. I also celebrated my birthday there, with my family surprising me and making the day special. The food was amazing, especially the seafood like lobster, shrimp, and fish. The trip gave me happiness, relaxation, and wonderful memories.", 
+        student: "Antara Paradkar MYP3",
+        img: "Goa.png"
+      },
+      { 
+        state: "Her Experiences visiting different states in India", 
+        text: "I have had the pleasure of visiting various states in India, including Hyderabad, Gurugram, and Pune, while I proudly call Rajasthan my home. My travels have also taken me to stunning destinations such as Goa, Shimla, and Kerala. I have always had a deep passion for traveling, as each place I visit offers breathtaking scenery that feels incredibly refreshing. This beauty often evokes a desire to linger, reminding me of how difficult it is to leave these enchanting locales and return home.", 
+        student: "Saumya Sharma MYP3",
+        img: "Saumya.png"
+      }
+    ];
+    
+    let index = 0;
+
+    function showStory() {
+      const storyBox = document.querySelector('.story-text');
+      const imgBox = document.querySelector('.student-img');
+      storyBox.innerHTML = `
+        <strong>${stories[index].state}</strong><br>
+        ${stories[index].text}<br>
+        <em>- ${stories[index].student}</em>
+      `;
+      imgBox.src = stories[index].img || "default-avatar.png"; // fallback image
+    }
+
+    function prevStory() { 
+      index = (index - 1 + stories.length) % stories.length; 
+      showStory(); 
+    }
+    function nextStory() { 
+      index = (index + 1) % stories.length; 
+      showStory(); 
+    }
+
+    
+    showStory();
+  </script>
+
+</body>
+</html>

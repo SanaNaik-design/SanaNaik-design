@@ -1,0 +1,365 @@
+<!DOCTYPE html>  
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Cuisines Page</title>
+  <style>
+    body, html {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    nav {
+      background-color: #FF9933; 
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo { 
+      color: white; 
+      font-size: 1.5rem; 
+      font-weight: bold; 
+      text-decoration: none; 
+    }
+
+    .nav-links { 
+      list-style: none; 
+      display: flex; 
+      gap: 1rem; 
+    }
+
+    .nav-links li a {
+      text-decoration: none; 
+      color: white; 
+      font-weight: bold;
+      padding: 0.5rem 0.8rem; 
+      border-radius: 5px;
+    }
+
+    .nav-links li a:hover { 
+      background-color: #000; 
+    }
+
+    .menu-toggle { 
+      display: none;      
+      font-size: 1.8rem; 
+      color: white; 
+      cursor: pointer; 
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { 
+        display: none; 
+        flex-direction: column; 
+        background-color: #FF9933; 
+        position: absolute; 
+        top: 60px; 
+        right: 10px; 
+        width: 200px; 
+        border-radius: 8px; 
+        padding: 1rem; 
+      }
+      .nav-links.active { display: flex; }
+      .menu-toggle { display: block; }
+    }
+   
+    .hero-image {
+      background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("Localcusineheroimage.jpg");
+      height: 60vh; 
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      position: relative;
+    }
+
+    .hero-text {
+      text-align: center;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+    }
+
+    .cuisines {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .cuisines h2 {
+      color: #a00000;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-buttons {
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .filter {
+      border: 2px solid #333;
+      padding: 0.4rem 0.8rem;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #eee;
+    }
+
+    .filter.active {
+      background: #ff9933;
+      color: white;
+    }
+
+    .cuisine-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      justify-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .cuisine-card {
+      width: 220px;
+      border: 3px solid;
+      border-radius: 5px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      background: #fff;
+    }
+
+    .cuisine-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .cuisine-card .info {
+      padding: 0.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .cuisine-card .see-more {
+      display: block;
+      margin-top: 0.5rem;
+      font-weight: bold;
+      color: #a00000;
+      cursor: pointer;
+    }
+
+    .cuisine-card .extra-info {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      text-align: left;
+    }
+
+    .cuisine-card:hover .extra-info {
+      max-height: 200px;
+    }
+
+    .cuisine-card.red { border-color: #c0392b; }
+    .cuisine-card.yellow { border-color: #f1c40f; }
+    .cuisine-card.orange { border-color: #e67e22; }
+    .cuisine-card.green { border-color: #27ae60; }
+
+    .pagination {
+      text-align: center;
+      font-weight: bold;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .pagination button {
+      border: 2px solid #333;
+      padding: 0.4rem 1rem;
+      border-radius: 5px;
+      background: #eee;
+      cursor: pointer;
+    }
+
+    .pagination button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="logo">My India</a>
+    <ul class="nav-links">
+      <li><a href="Home Page.html">Home</a></li>
+      <li><a href="monuments Page.html">Famous Monuments</a></li>
+      <li><a href="Festivals&Traditions Page.html">Festivals & Traditions</a></li>
+      <li><a href="TraditionalClothing Page.html">Traditional Clothing</a></li>
+      <li><a href="LocalCusine Page.html">Local Cuisine</a></li>
+      <li><a href="Games Page.html">Games</a></li>
+      <li><a href="FunFacts Page.html">Fun Facts!</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <span class="menu-toggle">&#9776;</span>
+  </nav>
+
+  <div class="hero-image">
+    <div class="hero-text">
+      <h1 style="font-size:50px">Famous Cuisines of India!</h1>
+      <p>Filter through different states of India and explore their delicious local cuisines</p>
+    </div>
+  </div>
+
+  <section class="cuisines">
+    <h2>Select the state you want to explore the cuisines of:</h2>
+
+    <div class="filter-buttons">
+      <button class="filter all active">All Cuisines</button>
+      <button class="filter" data-state="Punjab">Punjab</button>
+      <button class="filter" data-state="Tamil Nadu">Tamil Nadu</button>
+      <button class="filter" data-state="Goa">Goa</button>
+      <button class="filter" data-state="Maharashtra">Maharashtra</button>
+      <button class="filter" data-state="Uttar Pradesh">Uttar Pradesh</button>
+      <button class="filter" data-state="Gujarat">Gujarat</button>
+    </div>
+
+    <div id="cuisine-grid" class="cuisine-grid"></div>
+
+    <div class="pagination">
+      <button id="prev-page">&lt; Prev</button>
+      <span id="page-info">Page 1 of ...</span>
+      <button id="next-page">Next &gt;</button>
+    </div>
+  </section>
+
+  <script>
+  const cuisines = [
+    { 
+      name: "Butter Chicken", 
+      state: "Punjab", 
+      city: "Amritsar", 
+      color: "red", 
+      image: "punjabifoodcardimage.jpg",  
+      info: "Punjabi cuisine is hearty, rich, and full of bold flavors, with generous use of ghee, butter, and cream. It’s famous for dishes like butter chicken, tandoori roti, chole bhature, and sarson da saag with makki di roti. A glass of lassi often completes the meal, reflecting the state’s agricultural roots and love for robust, filling food." 
+    },
+    { 
+      name: "Masala Dosa", 
+      state: "Tamil Nadu", 
+      city: "Chennai", 
+      color: "yellow", 
+      image: "tamilnadufoodcardimage.jpg", 
+      info: "Tamil cuisine is defined by rice-based dishes, aromatic spices, and a balance of flavors. From soft idlis and crispy dosas served with sambhar and chutneys, to the fiery Chettinad curries, it offers both comfort and spice. Filter coffee is an essential part of daily life, making Tamil Nadu’s food both soulful and energizing." 
+    },
+    { 
+      name: "Prawn Balchao", 
+      state: "Goa", 
+      city: "Panaji", 
+      color: "orange", 
+      image: "goafoodcardimage.jpg", 
+      info: "Goan cuisine is a blend of Indian and Portuguese influences, famous for its seafood and use of coconut, kokum, and vinegar. Dishes like fish curry rice, vindaloo, and xacuti showcase its bold, tangy, and spicy character. Goan sweets like bebinca add a festive charm, making the cuisine both coastal and cosmopolitan." 
+    },
+    { 
+      name: "Pav Bhaji", 
+      state: "Maharashtra", 
+      city: "Mumbai", 
+      color: "green", 
+      image: "maharashtrafoodcardimage.jpg", 
+      info: "Known for its diverse flavors, Maharashtrian cuisine ranges from fiery curries to simple comfort food. Street foods like vada pav, pav bhaji, and misal pav are iconic, while Malvani cuisine along the coast offers rich seafood curries. Everyday staples include poha and bhakri, reflecting both urban vibrancy and rural traditions." 
+    },
+    { 
+      name: "Tunday Kababi", 
+      state: "Uttar Pradesh", 
+      city: "Lucknow", 
+      color: "red", 
+      image: "upfoodcardimage.JPG", 
+      info: "Uttar Pradesh, especially Lucknow, is home to the royal Awadhi cuisine, celebrated for its kebabs, biryanis, and kormas. Rich, slow-cooked dishes like galouti kebabs and nihari reflect Mughal influence, while sweets like peda and petha add to the culinary richness. The cuisine is regal, aromatic, and deeply traditional." 
+    },
+    { 
+      name: "Dhokla", 
+      state: "Gujarat", 
+      city: "Ahmedabad", 
+      color: "yellow", 
+      image: "gujaratfoodcardimage.jpg", 
+      info: "Gujarati cuisine is largely vegetarian, balancing sweet, sour, and spicy flavors in one plate. The Gujarati thali brings together dhokla, thepla, kadhi, shaak, and farsan snacks, offering variety in every bite. With its light, wholesome, and subtly spiced dishes, the cuisine reflects the state’s culture of simplicity and warmth." 
+    }
+  ];
+
+  let currentPage = 1;
+  const itemsPerPage = 4;
+  let currentFilter = "All Cuisines";
+
+  const grid = document.getElementById("cuisine-grid");
+  const pageInfo = document.getElementById("page-info");
+  const prevBtn = document.getElementById("prev-page");
+  const nextBtn = document.getElementById("next-page");
+
+  function renderCuisines() {
+    grid.innerHTML = "";
+
+    let filtered = (currentFilter === "All Cuisines") 
+      ? cuisines 
+      : cuisines.filter(c => c.state === currentFilter);
+
+    const totalPages = Math.ceil(filtered.length / itemsPerPage);
+    if (currentPage > totalPages) currentPage = totalPages || 1;
+
+    const start = (currentPage - 1) * itemsPerPage;
+    const paginated = filtered.slice(start, start + itemsPerPage);
+
+    paginated.forEach(c => {
+      const card = document.createElement("div");
+      card.className = `cuisine-card ${c.color}`;
+      card.innerHTML = `
+        <img src="${c.image}" alt="${c.name}">
+        <div class="info">
+          <p><b>${c.state}</b></p>
+          <span class="see-more">See full info...</span>
+          <div class="extra-info"><p>${c.info}</p></div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    pageInfo.textContent = `Page ${currentPage} of ${totalPages || 1}`;
+    prevBtn.disabled = currentPage === 1;
+    nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+  }
+
+  prevBtn.addEventListener("click", () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderCuisines();
+    }
+  });
+
+  nextBtn.addEventListener("click", () => {
+    currentPage++;
+    renderCuisines();
+  });
+
+  document.querySelectorAll(".filter").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.state || "All Cuisines";
+      currentPage = 1;
+      renderCuisines();
+    });
+  });
+
+  renderCuisines();
+  </script>
+</body>
+</html>

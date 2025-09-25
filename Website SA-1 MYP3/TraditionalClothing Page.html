@@ -1,0 +1,372 @@
+<!DOCTYPE html>  
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traditional Clothing Page</title>
+  <style>
+    body, html {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    nav {
+      background-color: #FF9933; 
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo { 
+      color: white; 
+      font-size: 1.5rem; 
+      font-weight: bold; 
+      text-decoration: none; 
+    }
+
+    .nav-links { 
+      list-style: none; 
+      display: flex; 
+      gap: 1rem; 
+    }
+
+    .nav-links li a {
+      text-decoration: none; 
+      color: white; 
+      font-weight: bold;
+      padding: 0.5rem 0.8rem; 
+      border-radius: 5px;
+    }
+
+    .nav-links li a:hover { 
+      background-color: #000; 
+    }
+
+    .menu-toggle { 
+      display: none; 
+      font-size: 1.8rem; 
+      color: white; 
+      cursor: pointer; 
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { 
+        display: none; 
+        flex-direction: column; 
+        background-color: #FF9933; 
+        position: absolute; 
+        top: 60px; 
+        right: 10px; 
+        width: 200px; 
+        border-radius: 8px; 
+        padding: 1rem; 
+      }
+      .nav-links.active { display: flex; }
+      .menu-toggle { display: block; }
+    }
+
+    
+    .hero-image {
+      background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("Traditionalclothingpageheroimage.png");
+      height: 60vh; 
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      position: relative;
+    }
+
+    .hero-text {
+      text-align: center;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+    }
+
+    
+    .states-section {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .states-section h2 {
+      color: #a00000;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    
+    .filter-buttons {
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .filter {
+      border: 2px solid #333;
+      padding: 0.4rem 0.8rem;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #eee;
+    }
+
+    .filter.active {
+      background: #ff9933;
+      color: white;
+    }
+
+   
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      justify-items: center;
+      padding: 0 2rem;
+    }
+
+    .state-card {
+      width: 250px;
+      border-radius: 10px;
+      overflow: hidden;
+      padding: 1rem;
+      color: black;
+      text-align: center;
+    }
+
+    .state-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .state-card h3 {
+      margin: 0.5rem 0;
+    }
+
+    .state-card button {
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    
+    .yellow { background: #f1c40f; }
+    .red { background: #c0392b; color: white; }
+    .green { background: #27ae60; color: white; }
+    .blue { background: #2980b9; color: white; }
+    .purple { background: #8e44ad; color: white; }
+    .orange { background: #e67e22; color: white; }
+
+    
+    .pagination {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .pagination button {
+      border: 2px solid #333;
+      padding: 0.4rem 1rem;
+      border-radius: 5px;
+      background: #eee;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .pagination button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #f1c40f;
+      padding: 2rem;
+      width: 600px;
+      max-width: 90%;
+      border-radius: 10px;
+      position: relative;
+    }
+
+    .modal-content h2 {
+      margin-top: 0;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+ 
+  <nav>
+    <a href="#" class="logo">My India</a>
+    <ul class="nav-links">
+      <li><a href="Home Page.html">Home</a></li>
+      <li><a href="monuments Page.html">Famous Monuments</a></li>
+      <li><a href="Festivals&Traditions Page.html">Festivals & Traditions</a></li>
+      <li><a href="TraditionalClothing Page.html">Traditional Clothing</a></li>
+      <li><a href="LocalCusine Page.html">Local Cuisine</a></li>
+      <li><a href="Games Page.html">Games</a></li>
+      <li><a href="FunFacts Page.html">Fun Facts!</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <span class="menu-toggle">&#9776;</span>
+  </nav>
+
+  
+  <div class="hero-image">
+    <div class="hero-text">
+      <h1 style="font-size:50px">Traditional Attire of India!</h1>
+      <p>Filter through different states of India and explore their famous clothing styles</p>
+    </div>
+  </div>
+
+  
+  <section class="states-section">
+    <h2>Select the state you want to explore the Traditional Clothing of:</h2>
+
+    
+    <div class="filter-buttons">
+      <button class="filter active" data-state="All">All States</button>
+      <button class="filter" data-state="Rajasthan">Rajasthan</button>
+      <button class="filter" data-state="Maharashtra">Maharashtra</button>
+      <button class="filter" data-state="Gujarat">Gujarat</button>
+      <button class="filter" data-state="West Bengal">West Bengal</button>
+      <button class="filter" data-state="Punjab">Punjab</button>
+      <button class="filter" data-state="Assam">Assam</button>
+    </div>
+
+   
+    <div class="state-grid" id="state-grid"></div>
+
+    
+    <div class="pagination">
+      <button id="prev-page">&lt; Prev</button>
+      <span id="page-info">Page 1 of ...</span>
+      <button id="next-page">Next &gt;</button>
+    </div>
+  </section>
+
+ 
+  <div class="modal" id="stateModal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal">&times;</span>
+      <h2 id="modalTitle"></h2>
+      <h3>Men's Clothing:</h3>
+      <p id="modalMensClothing"></p>
+      <h3>Women's Clothing:</h3>
+      <p id="modalWomensClothing"></p>
+    </div>
+  </div>
+
+<script>
+const states = [
+  { name: "Rajasthan", color: "red", image: "Rajasthanclothes.jpg", mens: "Dhoti-kurta with turbans", womens: "Ghagra-choli with odhni" },
+  { name: "Maharashtra", color: "yellow", image: "Maharashtraclothes.jpg", mens: "Dhoti with Pheta (turban)", womens: "Nauvari Saree" },
+  { name: "Gujarat", color: "green", image: "Gujratclothes.png", mens: "Kediyu with Dhoti", womens: "Chaniya Choli" },
+  { name: "West Bengal", color: "purple", image: "Wbegalclothes.jpg", mens: "Dhoti with kurta", womens: "Lal Paar Saree" },
+  { name: "Punjab", color: "blue", image: "Punjabclothes.jpg", mens: "Kurta-pajama with turban", womens: "Salwar Kameez with Phulkari" },
+  { name: "Assam", color: "orange", image: "Assamclothes.webp", mens: "Dhoti with Cheleng", womens: "Mekhela Chador" }
+];
+
+let currentPage = 1;
+const itemsPerPage = 3;
+let currentFilter = "All";
+
+const grid = document.getElementById("state-grid");
+const pageInfo = document.getElementById("page-info");
+const prevBtn = document.getElementById("prev-page");
+const nextBtn = document.getElementById("next-page");
+
+function renderStates() {
+  grid.innerHTML = "";
+  let filtered = (currentFilter === "All") ? states : states.filter(s => s.name === currentFilter);
+
+  const totalPages = Math.ceil(filtered.length / itemsPerPage);
+  if (currentPage > totalPages) currentPage = totalPages || 1;
+
+  const start = (currentPage - 1) * itemsPerPage;
+  const paginated = filtered.slice(start, start + itemsPerPage);
+
+  paginated.forEach(s => {
+    const card = document.createElement("div");
+    card.className = `state-card ${s.color}`;
+    card.innerHTML = `
+      <img src="${s.image}" alt="${s.name}">
+      <h3>${s.name}</h3>
+      <button onclick="openModal('${s.name}')">Learn about this state</button>
+    `;
+    grid.appendChild(card);
+  });
+
+  pageInfo.textContent = `Page ${currentPage} of ${totalPages || 1}`;
+  prevBtn.disabled = currentPage === 1;
+  nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+}
+
+function openModal(stateName) {
+  const state = states.find(s => s.name === stateName);
+  document.getElementById("modalTitle").textContent = state.name;
+  document.getElementById("modalMensClothing").textContent = state.mens;
+  document.getElementById("modalWomensClothing").textContent = state.womens;
+  document.getElementById("stateModal").style.display = "flex";
+}
+
+document.getElementById("closeModal").onclick = () => document.getElementById("stateModal").style.display = "none";
+window.onclick = e => { if (e.target === document.getElementById("stateModal")) document.getElementById("stateModal").style.display = "none"; };
+
+document.querySelectorAll(".filter").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentFilter = btn.dataset.state || "All";
+    currentPage = 1;
+    renderStates();
+  });
+});
+
+prevBtn.addEventListener("click", () => {
+  if (currentPage > 1) {
+    currentPage--;
+    renderStates();
+  }
+});
+
+nextBtn.addEventListener("click", () => {
+  currentPage++;
+  renderStates();
+});
+
+renderStates();
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fun Facts Page</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 0; 
+      background: #fafafa; 
+    }
+    
+    
+    nav {
+      background-color: #FF9933; 
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo { 
+      color: white; 
+      font-size: 1.5rem; 
+      font-weight: bold; 
+      text-decoration: none; 
+    }
+    .nav-links { 
+      list-style: none; 
+      display: flex; 
+      gap: 1rem; 
+    }
+    .nav-links li a {
+      text-decoration: none; 
+      color: white; 
+      font-weight: bold;
+      padding: 0.5rem 0.8rem; 
+      border-radius: 5px;
+    }
+    .nav-links li a:hover { background-color: #000; }
+    .menu-toggle { display: none; font-size: 1.8rem; color: white; cursor: pointer; }
+
+    @media (max-width: 768px) {
+      .nav-links { 
+        display: none; 
+        flex-direction: column; 
+        background-color: #FF9933; 
+        position: absolute; 
+        top: 60px; 
+        right: 10px; 
+        width: 200px; 
+        border-radius: 8px; 
+        padding: 1rem; 
+      }
+      .nav-links.active { display: flex; }
+      .menu-toggle { display: block; }
+    }
+
+   
+    .hero {
+      background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("indian illustration.png");
+      height: 60vh;
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+    }
+
+    section { 
+      padding: 3rem 2rem; 
+      max-width: 1000px; 
+      margin: auto; 
+      text-align: center;
+    }
+    h2 { 
+      color: #b70000; 
+      margin-bottom: 1rem; 
+    }
+
+    
+    .fun-facts {
+      margin-top: 2rem;
+    }
+
+    .fact-card {
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 10px;
+      color: #000;
+      font-weight: bold;
+    }
+
+    .fact-card .fact-image {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border: 2px solid #000;
+      border-radius: 8px;
+      margin-right: 1rem;
+    }
+
+    .fact-card .fact-text {
+      text-align: left;
+      flex: 1;
+    }
+
+    .fact-card h3 {
+      margin: 0 0 0.5rem 0;
+    }
+
+    
+    .fact-card.orange { background-color: #f77f00; }
+    .fact-card.yellow { background-color: #fcbf49; }
+    .fact-card.green  { background-color: #4caf50; color: white; }
+    .fact-card.blue   { background-color: #219ebc; color: white; }
+    .fact-card.red    { background-color: #d62828; color: white; }
+
+   
+    @media (max-width: 600px) {
+      .fact-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      .fact-card .fact-image {
+        margin: 0 0 1rem 0;
+      }
+      .fact-card .fact-text {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+ 
+  <nav>
+    <a href="#" class="logo">My India</a>
+    <ul class="nav-links">
+      <li><a href="Home Page.html">Home</a></li>
+      <li><a href="monuments Page.html">Famous Monuments</a></li>
+      <li><a href="Festivals&Traditions Page.html">Festivals & Traditions</a></li>
+      <li><a href="TraditionalClothing Page.html">Traditional Clothing</a></li>
+      <li><a href="LocalCusine Page.html">Local Cuisine</a></li>
+      <li><a href="Games Page.html">Games</a></li>
+      <li><a href="FunFacts Page.html">Fun Facts!</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <span class="menu-toggle">&#9776;</span>
+  </nav>
+
+  
+  <div class="hero">
+    <div class="hero-text">
+      <h1> Learn Fun Facts!</h1>
+      <p>Simply scroll through all the different Indian Cultural Heritage fun facts</p>
+    </div>
+  </div>
+
+    
+  <section class="fun-facts">
+    <h2>Did You Know?</h2>
+
+    <div class="fact-card orange">
+      <img src="TajMahal.webp" alt="Taj Mahal" class="fact-image">
+      <div class="fact-text">
+        <h3>Uttar Pradesh</h3>
+        <p>The Taj Mahal is made of white marble that changes color with the light of the day.</p>
+        <p>It took over 20 years and 20,000 artisans to complete this wonder!</p>
+      </div>
+    </div>
+
+    <div class="fact-card yellow">
+      <img src="kathakali.jpg" alt="Kathakali Dance" class="fact-image">
+      <div class="fact-text">
+        <h3>Kerala</h3>
+        <p>Kathakali is a 300-year-old dance form known for its colorful makeup and costumes.</p>
+        <p>The elaborate face paints are made from natural materials like rice paste and turmeric.</p>
+        <p>It tells ancient Hindu epics through movement and expression.</p>
+      </div>
+    </div>
+
+    <div class="fact-card green">
+      <img src="warliart.jpg" alt="Warli Art" class="fact-image">
+      <div class="fact-text">
+        <h3>Maharashtra</h3>
+        <p>Warli painting is one of the oldest tribal art forms in India, dating back to 2500 BC.</p>
+        <p>It uses simple geometric shapes to depict daily life and rituals.</p>
+      </div>
+    </div>
+
+    <div class="fact-card blue">
+      <img src="yoga.jpg" alt="Yoga" class="fact-image">
+      <div class="fact-text">
+        <h3>Pan-India</h3>
+        <p>Yoga originated in ancient India over 5,000 years ago.</p>
+        <p>It was first mentioned in the Rigveda, one of the world’s oldest texts.</p>
+        <p>Today, it is practiced globally for health and mindfulness.</p>
+      </div>
+    </div>
+
+    <div class="fact-card red">
+      <img src="goldentemplelangar.webp" alt="Golden Temple" class="fact-image">
+      <div class="fact-text">
+        <h3>Punjab</h3>
+        <p>The Golden Temple in Amritsar is the holiest site of Sikhism.</p>
+        <p>Its community kitchen (langar) feeds over 50,000 people daily for free.</p>
+      </div>
+    </div>
+
+    <div class="fact-card orange">
+      <img src="holifunfacts.jpg" alt="Holi Festival" class="fact-image">
+      <div class="fact-text">
+        <h3>Across India</h3>
+        <p>Holi, the festival of colors, marks the arrival of spring.</p>
+        <p>It symbolizes the victory of good over evil, and unity in diversity.</p>
+      </div>
+    </div>
+
+  </section>
+
+
+  <script>
+   
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Games Page</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 0; 
+      background: #fafafa; 
+    }
+    
+   
+    nav {
+      background-color: #FF9933; 
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo { 
+      color: white; 
+      font-size: 1.5rem; 
+      font-weight: bold; 
+      text-decoration: none; 
+    }
+    .nav-links { 
+      list-style: none; 
+      display: flex; 
+      gap: 1rem; 
+    }
+    .nav-links li a {
+      text-decoration: none; 
+      color: white; 
+      font-weight: bold;
+      padding: 0.5rem 0.8rem; 
+      border-radius: 5px;
+    }
+    .nav-links li a:hover { background-color: #000; }
+    .menu-toggle { display: none; font-size: 1.8rem; color: white; cursor: pointer; }
+
+    @media (max-width: 768px) {
+      .nav-links { 
+        display: none; 
+        flex-direction: column; 
+        background-color: #FF9933; 
+        position: absolute; 
+        top: 60px; 
+        right: 10px; 
+        width: 200px; 
+        border-radius: 8px; 
+        padding: 1rem; 
+      }
+      .nav-links.active { display: flex; }
+      .menu-toggle { display: block; }
+    }
+
+   
+    .hero {
+      background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("indian illustration.png");
+      height: 60vh;
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+    }
+
+    
+    section { 
+      padding: 3rem 2rem; 
+      max-width: 1000px; 
+      margin: auto; 
+      text-align: center;
+    }
+    h2 { 
+      color: #a00000; 
+      margin-bottom: 1rem; 
+    }
+
+    
+    #quiz-game { 
+      background: white; 
+      padding: 2rem; 
+      border-radius: 10px; 
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+      margin-bottom: 3rem; 
+    }
+    #quiz-image { 
+      max-width: 350px; 
+      border-radius: 10px; 
+      border: 3px solid #333; 
+      margin-bottom: 1rem; 
+    }
+    .options { margin-top: 1rem; }
+    .options button {
+      margin: 0.5rem;
+      padding: 0.7rem 1.2rem;
+      border: 2px solid #333;
+      border-radius: 5px;
+      background: #eee;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .options button:hover { background: #ff9933; color: white; }
+    #quiz-result { margin-top: 1rem; font-weight: bold; }
+    #score { font-weight: bold; color: #006400; }
+
+   
+    #drag-drop-game { 
+      background: white; 
+      padding: 2rem; 
+      border-radius: 10px; 
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+    }
+    .drag-container { 
+      display: flex; 
+      justify-content: space-between; 
+      flex-wrap: wrap; 
+      gap: 2rem; 
+      margin-top: 2rem; 
+    }
+    .cuisine {
+      padding: 0.6rem;
+      margin: 0.5rem;
+      background: #eee;
+      border: 2px solid #333;
+      border-radius: 5px;
+      cursor: grab;
+      text-align: center;
+    }
+    .cuisine img { 
+      width: 100px; 
+      height: 80px; 
+      object-fit: cover; 
+      display: block; 
+      margin: auto; 
+    }
+    .state-box {
+      width: 160px;
+      min-height: 140px;
+      border: 2px dashed #333;
+      padding: 1rem;
+      text-align: center;
+      border-radius: 5px;
+      background: #f9f9f9;
+      transition: 0.3s;
+    }
+    .state-box.correct { background: #27ae60; color: white; }
+    .state-box.wrong { background: #c0392b; color: white; }
+
+    
+    .dropped-cuisine {
+      margin-top: 0.5rem;
+      font-weight: bold;
+    }
+    .dropped-cuisine img {
+      width: 100px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+ 
+  <nav>
+    <a href="#" class="logo">My India</a>
+    <ul class="nav-links">
+      <li><a href="Home Page.html">Home</a></li>
+      <li><a href="monuments Page.html">Famous Monuments</a></li>
+      <li><a href="Festivals&Traditions Page.html">Festivals & Traditions</a></li>
+      <li><a href="TraditionalClothing Page.html">Traditional Clothing</a></li>
+      <li><a href="LocalCusine Page.html">Local Cuisine</a></li>
+      <li><a href="Games Page.html">Games</a></li>
+      <li><a href="FunFacts Page.html">Fun Facts!</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <span class="menu-toggle">&#9776;</span>
+  </nav>
+
+  
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Play & Learn Games on Indian Cultural Heritage!</h1>
+      <p>Play a Quiz game and a drop and match game to test your knowledge on Indian Cultural Heritage</p>
+    </div>
+  </div>
+
+ 
+  <section id="quiz-game">
+    <h2>Quiz Challenge:</h2>
+    <p>Guess the correct answer! Level up after each round.</p>
+    <img id="quiz-image" src="tajmahal.jpg" alt="quiz">
+    <div class="options" id="quiz-options"></div>
+    <p id="quiz-result"></p>
+    <p id="score">Score: 0</p>
+    <button onclick="nextQuestion()">Next ➡️</button>
+  </section>
+
+  
+  <section id="drag-drop-game">
+    <h2>State-Cuisine Match:</h2>
+    <p>Drag the cuisine to the correct state!</p>
+    <div class="drag-container">
+      <div id="cuisines">
+        <div class="cuisine" draggable="true" data-state="Punjab">
+          <img src="butterchicken.jpg" alt="Butter Chicken"><br>Butter Chicken
+        </div>
+        <div class="cuisine" draggable="true" data-state="Gujarat">
+          <img src="dhokla.jpg" alt="Dhokla"><br>Dhokla
+        </div>
+        <div class="cuisine" draggable="true" data-state="Tamil Nadu">
+          <img src="dosa.jpg" alt="Dosa"><br>Masala Dosa
+        </div>
+        <div class="cuisine" draggable="true" data-state="Maharashtra">
+          <img src="vadapav.jpg" alt="Vada Pav"><br>Vada Pav
+        </div>
+        <div class="cuisine" draggable="true" data-state="Goa">
+          <img src="fishcurry.jpg" alt="Fish Curry"><br>Fish Curry
+        </div>
+        <div class="cuisine" draggable="true" data-state="Uttar Pradesh">
+          <img src="peda.jpg" alt="Peda"><br>Peda
+        </div>
+      </div>
+      <div id="states">
+        <div class="state-box" data-state="Punjab">Punjab</div>
+        <div class="state-box" data-state="Gujarat">Gujarat</div>
+        <div class="state-box" data-state="Tamil Nadu">Tamil Nadu</div>
+        <div class="state-box" data-state="Maharashtra">Maharashtra</div>
+        <div class="state-box" data-state="Goa">Goa</div>
+        <div class="state-box" data-state="Uttar Pradesh">Uttar Pradesh</div>
+      </div>
+    </div>
+    <p id="drag-result"></p>
+  </section>
+
+  <script>
+    
+    document.querySelector(".menu-toggle").addEventListener("click", () => {
+      document.querySelector(".nav-links").classList.toggle("active");
+    });
+
+    
+    const quizData = [
+      { img: "TajMahal.webp", options: ["Taj Mahal", "Red Fort", "Hawa Mahal"], correct: "Taj Mahal" },
+      { img: "diwali.jpg", options: ["Diwali", "Holi", "Eid"], correct: "Diwali" },
+      { img: "holi.webp", options: ["Holi", "Pongal", "Baisakhi"], correct: "Holi" },
+      { img: "hawamahal.jpg", options: ["Qutub Minar", "Hawa Mahal", "Charminar"], correct: "Hawa Mahal" }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      const q = quizData[currentQuestion];
+      document.getElementById("quiz-image").src = q.img;
+      const optionsDiv = document.getElementById("quiz-options");
+      optionsDiv.innerHTML = "";
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(opt, q.correct);
+        optionsDiv.appendChild(btn);
+      });
+      document.getElementById("quiz-result").innerText = "";
+    }
+
+    function checkAnswer(selected, correct) {
+      if (selected === correct) {
+        document.getElementById("quiz-result").innerText = "✅ Correct!";
+        score++;
+        document.getElementById("score").innerText = "Score: " + score;
+      } else {
+        document.getElementById("quiz-result").innerText = "❌ Wrong, try again!";
+      }
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion >= quizData.length) {
+        document.getElementById("quiz-result").innerText = "🎉 You completed all levels!";
+        currentQuestion = 0;
+        score = 0;
+        document.getElementById("score").innerText = "Score: 0";
+      }
+      loadQuestion();
+    }
+
+    loadQuestion();
+
+    const cuisineElements = document.querySelectorAll(".cuisine");
+    const stateBoxes = document.querySelectorAll(".state-box");
+
+    cuisineElements.forEach(c => {
+      c.addEventListener("dragstart", e => {
+        e.dataTransfer.setData("text", c.dataset.state);
+        e.dataTransfer.setData("cuisine", c.outerHTML);
+      });
+    });
+
+    stateBoxes.forEach(box => {
+      box.addEventListener("dragover", e => e.preventDefault());
+      box.addEventListener("drop", e => {
+        e.preventDefault();
+        const state = e.dataTransfer.getData("text");
+        const cuisineHTML = e.dataTransfer.getData("cuisine");
+
+        if (box.dataset.state === state) {
+          box.classList.add("correct");
+
+          
+          box.innerHTML = `
+            <div>${box.dataset.state}</div>
+            <div class="dropped-cuisine">${cuisineHTML}<br>✔️</div>
+          `;
+        } else {
+          box.classList.add("wrong");
+          box.innerHTML = `<div>${box.dataset.state}</div><div>❌ Wrong Match!</div>`;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
